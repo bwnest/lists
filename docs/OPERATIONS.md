@@ -86,20 +86,11 @@ from the list's Sharing section.
 
 ### Images published before the move to `bwnest`
 
-Versions up to 0.1.9 were published as `ghcr.io/brunowinkeler/lists-{api,web}`,
-before the repository moved to the `bwnest` organization. Before the first
-deploy of a newer version, tag the running images with the new name once, so the
-automatic rollback in `deploy.sh` can still restore them:
-
-```sh
-cd /srv/bwinkeler/apps/lists
-version="$(sed -n 's/^APP_VERSION=//p' .env | tail -n 1)"
-for image in api web; do
-  sudo docker tag "ghcr.io/brunowinkeler/lists-$image:$version" "ghcr.io/bwnest/lists-$image:$version"
-done
-```
-
-To roll back further, deploy with the `deploy/` files from that version's tag.
+Versions up to 0.1.9 were published as `ghcr.io/brunowinkeler/lists-{api,web}`;
+0.1.10 (2026-12-25) is the first release under `ghcr.io/bwnest`. Before that
+deploy, the host's 0.1.9 images were also tagged with their `ghcr.io/bwnest/`
+names, so `deploy.sh` can still roll back to 0.1.9. To roll back further,
+deploy with the `deploy/` files from that version's tag.
 
 ## Dependency security
 
