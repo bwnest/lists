@@ -84,6 +84,23 @@ from the list's Sharing section.
 - Rollback: repoint `APP_VERSION` to the previous immutable tag and redeploy.
   Migrations are forward-only and backward-compatible.
 
+### Images published before the move to `bwnest`
+
+Versions up to 0.1.9 were published as `ghcr.io/brunowinkeler/lists-{api,web}`,
+before the repository moved to the `bwnest` organization. Before the first
+deploy of a newer version, tag the running images with the new name once, so the
+automatic rollback in `deploy.sh` can still restore them:
+
+```sh
+cd /srv/bwinkeler/apps/lists
+version="$(sed -n 's/^APP_VERSION=//p' .env | tail -n 1)"
+for image in api web; do
+  sudo docker tag "ghcr.io/brunowinkeler/lists-$image:$version" "ghcr.io/bwnest/lists-$image:$version"
+done
+```
+
+To roll back further, deploy with the `deploy/` files from that version's tag.
+
 ## Dependency security
 
 `npm audit` currently reports two advisories that are accepted and tracked:

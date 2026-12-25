@@ -5,7 +5,7 @@
 - Platform architecture version: 1.3
 - Service ID: `lists`
 - Product name: Listly
-- Repository: https://github.com/brunowinkeler/bwinkeler-lists
+- Repository: https://github.com/bwnest/lists
 - Owner: Bruno Winkeler
 - Criticality: family
 
@@ -22,11 +22,11 @@
 
 ## Containers
 
-| Service | Image                           | Purpose                                       | Networks                           | Persistent data |
-| ------- | ------------------------------- | --------------------------------------------- | ---------------------------------- | --------------- |
-| web     | ghcr.io/brunowinkeler/lists-web | Static React SPA served by Caddy              | bw-edge                            | none            |
-| api     | ghcr.io/brunowinkeler/lists-api | Fastify HTTP + WebSocket server               | bw-edge, bw-data, bw-lists-private | none            |
-| migrate | ghcr.io/brunowinkeler/lists-api | One-shot schema migration job (tools profile) | bw-data                            | none            |
+| Service | Image                    | Purpose                                       | Networks                           | Persistent data |
+| ------- | ------------------------ | --------------------------------------------- | ---------------------------------- | --------------- |
+| web     | ghcr.io/bwnest/lists-web | Static React SPA served by Caddy              | bw-edge                            | none            |
+| api     | ghcr.io/bwnest/lists-api | Fastify HTTP + WebSocket server               | bw-edge, bw-data, bw-lists-private | none            |
+| migrate | ghcr.io/bwnest/lists-api | One-shot schema migration job (tools profile) | bw-data                            | none            |
 
 ## Database
 

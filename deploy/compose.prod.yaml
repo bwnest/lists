@@ -6,7 +6,7 @@ name: bw-lists
 
 services:
   web:
-    image: ghcr.io/brunowinkeler/lists-web:${APP_VERSION:?APP_VERSION required}
+    image: ghcr.io/bwnest/lists-web:${APP_VERSION:?APP_VERSION required}
     restart: unless-stopped
     networks:
       edge:
@@ -19,7 +19,7 @@ services:
       retries: 3
 
   api:
-    image: ghcr.io/brunowinkeler/lists-api:${APP_VERSION:?APP_VERSION required}
+    image: ghcr.io/bwnest/lists-api:${APP_VERSION:?APP_VERSION required}
     restart: unless-stopped
     env_file:
       - path: /etc/bwinkeler/apps/lists/runtime.env
@@ -42,7 +42,7 @@ services:
       start_period: 20s
 
   migrate:
-    image: ghcr.io/brunowinkeler/lists-api:${APP_VERSION:?APP_VERSION required}
+    image: ghcr.io/bwnest/lists-api:${APP_VERSION:?APP_VERSION required}
     command: ['node', 'dist/db/migrate.js']
     env_file:
       - path: /etc/bwinkeler/apps/lists/migration.env

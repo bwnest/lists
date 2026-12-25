@@ -48,8 +48,8 @@ jobs:
           cache-from: type=gha,scope=lists-api
           cache-to: type=gha,mode=max,scope=lists-api
           tags: |
-            ghcr.io/brunowinkeler/lists-api:${{ steps.version.outputs.version }}
-            ghcr.io/brunowinkeler/lists-api:git-${{ github.sha }}
+            ghcr.io/bwnest/lists-api:${{ steps.version.outputs.version }}
+            ghcr.io/bwnest/lists-api:git-${{ github.sha }}
 
       - name: Build and push web image
         id: web
@@ -63,8 +63,8 @@ jobs:
           cache-from: type=gha,scope=lists-web
           cache-to: type=gha,mode=max,scope=lists-web
           tags: |
-            ghcr.io/brunowinkeler/lists-web:${{ steps.version.outputs.version }}
-            ghcr.io/brunowinkeler/lists-web:git-${{ github.sha }}
+            ghcr.io/bwnest/lists-web:${{ steps.version.outputs.version }}
+            ghcr.io/bwnest/lists-web:git-${{ github.sha }}
 
       - name: Record release
         run: |

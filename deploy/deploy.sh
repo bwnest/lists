@@ -80,8 +80,8 @@ compose up -d --remove-orphans --force-recreate --wait --wait-timeout "$wait_tim
 api_id="$(compose ps -q api)"
 web_id="$(compose ps -q web)"
 [[ -n "$api_id" && -n "$web_id" ]]
-[[ "$(sudo docker inspect -f '{{.Config.Image}}' "$api_id")" == "ghcr.io/brunowinkeler/lists-api:$target_version" ]]
-[[ "$(sudo docker inspect -f '{{.Config.Image}}' "$web_id")" == "ghcr.io/brunowinkeler/lists-web:$target_version" ]]
+[[ "$(sudo docker inspect -f '{{.Config.Image}}' "$api_id")" == "ghcr.io/bwnest/lists-api:$target_version" ]]
+[[ "$(sudo docker inspect -f '{{.Config.Image}}' "$web_id")" == "ghcr.io/bwnest/lists-web:$target_version" ]]
 
 trap - ERR
 echo "== deployed v$target_version =="
